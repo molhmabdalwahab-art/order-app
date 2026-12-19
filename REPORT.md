@@ -1,39 +1,93 @@
 # Automated Testing Report
 
-## Selected testing levels
+## 1. Selected Testing Levels
+
 This project uses two testing levels:
-1. Unit testing with JUnit 5 and Mockito.
-2. UI testing with Playwright.
 
-API testing is not included because the assignment allows selecting two testing levels.
+1. Unit Testing using JUnit 5 and Mockito.
+2. UI Testing using Playwright.
 
-## Defects found and fixes
-- Quantity zero was accepted because the service checked `quantity < 0`. It was fixed to reject `quantity <= 0`.
-- A 10% discount was applied when the subtotal was exactly 100 because the service checked `subtotal >= 100`. It was fixed to apply the discount only when `subtotal > 100`.
+API Testing was not selected because the assignment allows choosing only two testing levels.
 
-## Test coverage
-- Unit tests cover successful and declined payment, missing customer ID, zero and negative quantity, zero and negative unit price, and the discount boundary at exactly 100 and above 100.
-- UI tests cover a successful order showing `PAID`, and a zero-quantity order showing a validation error.
+## 2. Defects Found and Fixes
 
-## Execution times
-Fill in the actual times observed locally:
-- Unit tests: [record actual time]
-- UI tests: [record actual time]
+Two defects were identified and fixed in the OrderService class:
 
-## Why UI tests run after unit tests
-Unit tests are faster and isolate business logic. UI tests start the application and use a browser, so they take longer. Running unit tests first gives quick feedback and prevents spending time on browser tests when core logic is already broken.
+- **Zero quantity defect:** The original condition checked `quantity < 0`, allowing zero quantity. It was changed to `quantity <= 0` to reject zero and negative quantities.
+- **Discount boundary defect:** The original condition applied a 10% discount when the subtotal was exactly 100. It was changed from `subtotal >= 100` to `subtotal > 100`.
 
-## Changes needed for CI
-- The backend is started on port 8080 in the workflow.
-- Playwright installs Chromium in the CI runner.
-- Tests use the configured base URL and accessible labels/roles.
-- The workflow waits for the backend to respond before starting UI tests.
+## 3. Test Coverage
 
-## Flaky or unexpected test
-Describe an actual failure observed during your run here. Do not invent a failure. Include its cause and the fix.
+### Unit Testing
+Nine unit tests were implemented using JUnit 5 and Mockito:
 
-## CI evidence
-Add links after completing the GitHub workflow:
-- Green workflow run: [paste link]
-- Deliberate red run: [paste link]
-- Merged pull request: [paste link]
+- Successful payment and correct total calculation.
+- Declined payment.
+- Missing customer ID.
+- Zero quantity.
+- Negative quantity.
+- Zero unit price.
+- Negative unit price.
+- Subtotal exactly equal to 100.
+- Subtotal greater than 100.
+
+### UI Testing
+Two UI tests were implemented using Playwright:
+
+- Successful order submission with PAID confirmation and correct total.
+- Zero quantity submission with a validation error.
+
+## 4. Execution Times
+
+### Local Execution
+- Unit tests: BUILD SUCCESS (exact execution time was not recorded).
+- UI tests: 5.1 seconds (2 tests passed).
+
+### CI Execution
+- Unit Tests: 24 seconds.
+- UI Tests: 41 seconds.
+- Total workflow time: approximately 1 minute and 20 seconds.
+
+## 5. Why UI Tests Run After Unit Tests
+
+Unit tests are faster and focus on business logic without requiring a browser.
+
+UI tests require the application to run and use a browser, so they take longer.
+
+Running unit tests first provides quick feedback and avoids running UI tests when the business logic is broken.
+
+## 6. Changes Needed for CI
+
+The following configurations were added to the GitHub Actions workflow:
+
+- Java 25 setup for the backend.
+- Node.js setup for Playwright.
+- Backend startup on port 8080.
+- Chromium installation.
+- Waiting for the backend to become available.
+- Running unit tests before UI tests.
+- Uploading the Playwright HTML report if UI tests fail.
+
+## 7. Flaky or Unexpected Test
+
+During unit testing, the discount boundary test initially failed because of floating-point precision.
+
+The calculated total was slightly different from the expected decimal value.
+
+The test was fixed by using simpler input values and an assertion with a small tolerance.
+
+After the correction, all nine unit tests passed.
+
+## 8. CI Evidence
+
+- Green workflow run: https://github.com/molhmabdalwahab-art/order-app/actions
+- Deliberate red run: Not yet performed.
+- Merged pull request: Not yet created.
+
+## 9. Conclusion
+
+The project successfully implements two testing levels: Unit Testing and UI Testing.
+
+All nine unit tests and both UI tests passed locally.
+
+The GitHub Actions workflow also completed successfully, confirming that both testing levels can run automatically in CI.
