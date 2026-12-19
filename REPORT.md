@@ -91,3 +91,7 @@ The project successfully implements two testing levels: Unit Testing and UI Test
 All nine unit tests and both UI tests passed locally.
 
 The GitHub Actions workflow also completed successfully, confirming that both testing levels can run automatically in CI.
+## Repository Workflow
+
+The project was managed using Git and GitHub.
+Changes were committed and pushed to the submission-review branch for review before merging into main.
