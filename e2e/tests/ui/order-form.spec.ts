@@ -1,9 +1,10 @@
+
 import { test, expect } from '@playwright/test';
 
 test('customer places a valid order and sees PAID confirmation', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByLabel('Customer ID').fill('STUDENT_ID-UI-PAID');
+  await page.getByLabel('Customer ID').fill('202110812');
   await page.getByLabel('Quantity').fill('2');
   await page.getByLabel('Unit price').fill('60');
 
@@ -17,7 +18,7 @@ test('customer places a valid order and sees PAID confirmation', async ({ page }
 test('customer enters zero quantity and sees a validation error', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByLabel('Customer ID').fill('STUDENT_ID-UI-INVALID');
+  await page.getByLabel('Customer ID').fill('202110812-UI-INVALID');
   await page.getByLabel('Quantity').fill('0');
   await page.getByLabel('Unit price').fill('25');
 
